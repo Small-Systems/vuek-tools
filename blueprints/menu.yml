@@ -1,0 +1,80 @@
+type: structure
+translate: false
+fields:
+  name:
+    required: true
+    type: text
+    label: Menu Name
+    help: Letters and numbers only
+    converter: slug
+    validate:
+      alphanum: true
+  menuItems:
+    label: Menu Items
+    type: structure
+    columns:
+      mainMenu:
+        width: 1/3
+        type: pages
+        label: Menu Item
+      text:
+        label: Texte
+        width: 1/3
+      hasSubmenu:
+        label: Submenu
+        width: 1/3
+    fields:
+      isExternal:
+        type: toggle
+        default: false
+        label: Use external link
+      externalLink:
+        type: url
+        required: true
+        label: External URL
+        when:
+          isExternal: true
+      mainMenu:
+        type: pages
+        required: true
+        image: false
+        label: Menu Item
+        max: 1
+        when:
+          isExternal: false
+      text:
+        type: text
+        label: Texte
+      hasSubmenu:
+        label: Submenu
+        type: toggle
+        when:
+          isExternal: false
+      excludeParent:
+        label: Exclude parent
+        type: toggle
+        when:
+          hasSubmenu: true
+          isExternal: false
+      subMenu:
+        label: Submenu items
+        type: structure
+        columns:
+          mainMenu:
+            width: 1/2
+            type: pages
+            label: Menu Item
+          text:
+            label: Texte
+            width: 1/2
+        fields:
+          mainMenu:
+            type: pages
+            image: false
+            label: Menu Item
+            max: 1
+          text:
+            type: text
+            label: Texte
+        when:
+          hasSubmenu: true

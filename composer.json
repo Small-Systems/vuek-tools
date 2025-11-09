@@ -1,0 +1,16 @@
+{
+  "name": "small-systems/vuek-tools",
+  "description": "Tools for Kriby and Vue+Vite",
+  "type": "kirby-plugin",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Luke Archer",
+      "email": "info@small-systems.org"
+    }
+  ],
+  "require": {
+    "php": ">=8.3",
+    "getkirby/composer-installer": "^1.2"
+  }
+}
